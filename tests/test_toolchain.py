@@ -8,7 +8,8 @@ from packaging.requirements import Requirement
 from packaging.specifiers import SpecifierSet
 
 ROOT = Path(__file__).resolve().parents[1]
-DEPENDABOT_UV = "0.12.18"
+# Dependabot's updater moved from uv 0.12.18 to 0.13.7 in November 2026.
+DEPENDABOT_UV = "0.13.7"
 RELEASE_WORKFLOW = ROOT / ".github" / "workflows" / "release.yml"
 
 
@@ -51,6 +52,6 @@ def test_K7_both_admit_the_release_workflows_pinned_uv() -> None:
     assert build_backend().contains(pin)
 
 
-def test_K7_required_version_stays_inside_one_minor() -> None:
+def test_K7_required_version_admits_no_unreleased_minor() -> None:
     # setup-uv installs the newest uv inside required-version: a new minor is a deliberate bump.
-    assert not required_version().contains("0.13.0")
+    assert not required_version().contains("0.14.0")

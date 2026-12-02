@@ -175,7 +175,7 @@ may import pypdfium2). This keeps `words.py`, `rules.py`, and the verifier's che
 | K4 | `scripts/check_coverage_floors.py` on a report where one `src/` file is below 80% | exit 1 naming the file |
 | K5 | `scripts/export_schemas.py` then `git diff --exit-code docs/schema` | no diff |
 | K6 | `uv run pip-audit` against the locked environment | no known vulnerabilities (or a documented, justified exception) |
-| K7 | `pyproject.toml`'s `[tool.uv] required-version` and `build-system.requires` | both admit uv 0.12.18 (Dependabot's) and 0.12.19 (the release workflow's pin); `required-version` admits no 0.13 |
+| K7 | `pyproject.toml`'s `[tool.uv] required-version` and `build-system.requires` | both admit uv 0.13.7 (Dependabot's since November 2026; it refuses to update a project whose `required-version` excludes it) and 0.12.19 (the release workflow's pin); `required-version` admits no 0.14 |
 
 ---
 

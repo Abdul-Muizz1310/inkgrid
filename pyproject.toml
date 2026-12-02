@@ -42,13 +42,13 @@ Changelog = "https://github.com/Abdul-Muizz1310/inkgrid/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 test = [
-    "coverage>=7.16.1",
-    "hypothesis>=6.168.1",
-    "pytest>=9.1.1",
+    "coverage>=7.17.3",
+    "hypothesis>=6.170.17",
+    "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
 ]
-lint = ["ruff>=0.16.9"]
-typecheck = ["mypy>=2.3.1"]
+lint = ["ruff>=0.17.6"]
+typecheck = ["mypy>=2.4.1"]
 bench = ["pdfplumber==0.11.10"]
 dev = [
     { include-group = "test" },

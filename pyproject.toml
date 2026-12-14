@@ -49,7 +49,7 @@ test = [
 ]
 lint = ["ruff>=0.17.6"]
 typecheck = ["mypy>=2.4.1"]
-bench = ["pdfplumber==0.11.10"]
+bench = ["pdfplumber==0.11.11"]
 dev = [
     { include-group = "test" },
     { include-group = "lint" },

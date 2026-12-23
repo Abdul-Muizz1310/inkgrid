@@ -5,6 +5,18 @@ version: 2
 # security updates are disabled in the repository settings. Vulnerabilities surface as
 # Dependabot alerts; updates are applied by hand. The groups and ignores below are kept
 # as documented constraints in case PRs are ever turned back on.
+#
+# Finding (2026-12-22, cause confirmed 2026-12-24): PRs kept opening at limit 0, because GitHub
+# rejects `versioning-strategy: widen` for uv, ignores the whole file and keeps running the last
+# valid one. The `.github/dependabot.yml` check on main must be green for this file to apply.
+#
+# Taken out below, since they do nothing at limit 0. To restore with PRs:
+#   both ecosystems, cooldown: default-days 7.
+#   uv versioning-strategy: inkgrid is a published library, and a raised floor restricts every
+#     downstream install. The intent was `widen` (move an upper bound only when a release falls
+#     outside it, otherwise only uv.lock). GitHub accepts lockfile-only, auto, increase and
+#     increase-if-necessary for uv.
+#   uv groups: minor-and-patch, patterns ["*"], update-types [minor, patch].
 updates:
   # Actions are pinned by commit SHA (setup-uv has no floating major tag), so bump them here.
   - package-ecosystem: github-actions
@@ -13,8 +25,6 @@ updates:
     schedule:
       interval: weekly
       day: monday
-    cooldown:
-      default-days: 7
     commit-message:
       prefix: chore
 
@@ -22,17 +32,8 @@ updates:
   - package-ecosystem: uv
     directory: /
     open-pull-requests-limit: 0
-    # inkgrid is a published library: a raised floor restricts every downstream install. Widen
-    # only moves an upper bound when a release falls outside it, and otherwise updates uv.lock.
-    versioning-strategy: widen
     schedule:
       interval: weekly
       day: monday
-    cooldown:
-      default-days: 7
     commit-message:
       prefix: chore
-    groups:
-      minor-and-patch:
-        patterns: ["*"]
-        update-types: [minor, patch]
